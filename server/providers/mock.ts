@@ -115,12 +115,13 @@ export function createMockProvider(): Provider {
 
     async *stream(req: StreamRequest): AsyncGenerator<StreamEvent> {
       const answer = buildMockAnswer(req)
-      const chunkSize = 24
+      const chunkSize = 28
       for (let i = 0; i < answer.length; i += chunkSize) {
         if (req.signal?.aborted) {
           throw Object.assign(new Error('Aborted'), { name: 'AbortError' })
         }
-        await sleep(12, req.signal)
+        // Slightly slower than a real first-token delay so Stop is usable in demos
+        await sleep(35, req.signal)
         yield { type: 'delta', text: answer.slice(i, i + chunkSize) }
       }
 

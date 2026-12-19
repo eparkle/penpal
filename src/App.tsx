@@ -107,7 +107,10 @@ export default function App() {
         setContextCharBudget(cfg.contextCharBudget)
         const boardList = await listBoards()
         setBoards(boardList.boards)
-        if (boardList.boards[0]) setBoardId(boardList.boards[0].id)
+        const savedId = localStorage.getItem('boardTutor.activeBoardId')
+        const initial =
+          boardList.boards.find((b) => b.id === savedId)?.id || boardList.boards[0]?.id || null
+        if (initial) setBoardId(initial)
         await refreshUsage()
         try {
           const live = await getModels()
@@ -123,6 +126,7 @@ export default function App() {
 
   useEffect(() => {
     if (!boardId) return
+    localStorage.setItem('boardTutor.activeBoardId', boardId)
     let cancelled = false
     void (async () => {
       try {

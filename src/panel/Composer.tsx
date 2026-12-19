@@ -102,12 +102,15 @@ export function Composer({
         }
         value={question}
         rows={3}
-        disabled={disabled || streaming}
+        disabled={disabled}
         onChange={(e) => onQuestionChange(e.target.value)}
         onKeyDown={(e) => {
+          // Keep focus keys out of tldraw shortcuts while composing
+          e.stopPropagation()
+          if (streaming) return
           if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault()
-            if (!streaming) onSend()
+            onSend()
           }
         }}
       />
