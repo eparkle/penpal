@@ -1,4 +1,4 @@
-# Board Tutor
+# Penpal
 
 Local-first digital whiteboard with an on-demand AI tutor. Draw practice work on a [tldraw](https://tldraw.dev) canvas, select a region (or the whole board), ask a question, and get a **Nudge** (hint) or **Explain** (full solution) in the side panel. Upload lecture PDFs and images as course context.
 
