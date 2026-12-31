@@ -62,6 +62,7 @@ Use the **Test** button in the header before asking real questions.
 4. Inspect **What I read**; edit and re-ask if the transcription is wrong.
 5. Upload PDFs/images under **Materials**; toggle “Use as context”.
 6. Reopen past threads under **History**.
+7. Use **Theme** in the header to follow the system, or lock Light / Dark. The choice is saved in this browser.
 
 ## Privacy
 

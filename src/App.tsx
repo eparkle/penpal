@@ -20,6 +20,7 @@ import {
 import { BoardCanvas } from './canvas/BoardCanvas'
 import type { BoardCanvasApi } from './canvas/types'
 import { SidePanel } from './panel/SidePanel'
+import { useTheme } from './useTheme'
 import type {
   AppConfig,
   AskMode,
@@ -33,6 +34,7 @@ import type {
 } from './types'
 
 export default function App() {
+  const { preference, resolved, setPreference } = useTheme()
   const canvasRef = useRef<BoardCanvasApi>(null)
   const abortRef = useRef<AbortController | null>(null)
   const pendingSave = useRef<{ boardId: string; snapshot: unknown } | null>(null)
@@ -393,6 +395,7 @@ export default function App() {
         onSelectingRegionChange={setSelectingRegion}
         region={region}
         onRegionChange={handleRegionChange}
+        colorScheme={resolved}
       />
       <SidePanel
         tab={tab}
@@ -513,6 +516,8 @@ export default function App() {
             if (boardId) await refreshDocuments(boardId)
           })()
         }}
+        themePreference={preference}
+        onThemeChange={setPreference}
       />
     </div>
   )

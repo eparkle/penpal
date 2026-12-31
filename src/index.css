@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f3efe6;
   --bg-accent: #e7e0d2;
   --panel: #faf7f1;
@@ -8,20 +8,55 @@
   --line: #cfc5b4;
   --accent: #0f6b4c;
   --accent-soft: #d7efe4;
+  --on-accent: #ffffff;
   --warn: #8a4b12;
   --warn-bg: #f6e6d2;
   --danger: #9b1c1c;
+  --on-danger: #ffffff;
   --user-bg: #e4efe9;
   --assistant-bg: #fffdf8;
   --shadow: 0 10px 40px rgba(28, 36, 32, 0.08);
+  --glow-accent: rgba(15, 107, 76, 0.12);
+  --glow-warn: rgba(138, 75, 18, 0.1);
+  --region-select: rgba(15, 107, 76, 0.04);
+  --region-fill: rgba(15, 107, 76, 0.08);
+  --pulse: rgba(15, 107, 76, 0.12);
+  --thumb-bg: #ffffff;
   --panel-width: 460px;
   --font: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --radius: 10px;
 }
 
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121816;
+  --bg-accent: #1a221e;
+  --panel: #171e1b;
+  --ink: #e8efe9;
+  --muted: #9aaba1;
+  --line: #2c3933;
+  --accent: #5dcea3;
+  --accent-soft: #20362d;
+  --on-accent: #102018;
+  --warn: #f0b57a;
+  --warn-bg: #3a2a1a;
+  --danger: #ff8e8e;
+  --on-danger: #2a1010;
+  --user-bg: #22342c;
+  --assistant-bg: #1b2420;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  --glow-accent: rgba(93, 206, 163, 0.1);
+  --glow-warn: rgba(240, 181, 122, 0.08);
+  --region-select: rgba(93, 206, 163, 0.08);
+  --region-fill: rgba(93, 206, 163, 0.14);
+  --pulse: rgba(93, 206, 163, 0.18);
+  --thumb-bg: #ffffff;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  html:not([data-theme]) {
+    color-scheme: dark;
     --bg: #121816;
     --bg-accent: #1a221e;
     --panel: #171e1b;
@@ -30,12 +65,20 @@
     --line: #2c3933;
     --accent: #5dcea3;
     --accent-soft: #20362d;
+    --on-accent: #102018;
     --warn: #f0b57a;
     --warn-bg: #3a2a1a;
     --danger: #ff8e8e;
+    --on-danger: #2a1010;
     --user-bg: #22342c;
     --assistant-bg: #1b2420;
     --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    --glow-accent: rgba(93, 206, 163, 0.1);
+    --glow-warn: rgba(240, 181, 122, 0.08);
+    --region-select: rgba(93, 206, 163, 0.08);
+    --region-fill: rgba(93, 206, 163, 0.14);
+    --pulse: rgba(93, 206, 163, 0.18);
+    --thumb-bg: #ffffff;
   }
 }
 
@@ -51,8 +94,8 @@ body,
   font-family: var(--font);
   color: var(--ink);
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(15, 107, 76, 0.12), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(138, 75, 18, 0.1), transparent 50%),
+    radial-gradient(1200px 600px at 10% -10%, var(--glow-accent), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, var(--glow-warn), transparent 50%),
     linear-gradient(160deg, var(--bg), var(--bg-accent));
 }
 
@@ -96,7 +139,7 @@ button {
 .region-overlay.is-selecting {
   pointer-events: auto;
   cursor: crosshair;
-  background: rgba(15, 107, 76, 0.04);
+  background: var(--region-select);
 }
 
 .region-hint {
@@ -117,7 +160,7 @@ button {
 .region-fixed {
   position: absolute;
   border: 2px dashed var(--accent);
-  background: rgba(15, 107, 76, 0.08);
+  background: var(--region-fill);
 }
 
 .region-label {
@@ -126,7 +169,7 @@ button {
   left: 0;
   font-size: 0.75rem;
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -162,7 +205,7 @@ button {
 
 .brand-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
@@ -171,6 +214,29 @@ button {
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.brand-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.theme-toggle select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 4px 8px;
 }
 
 .cost-chip {
@@ -220,14 +286,14 @@ button {
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--on-accent);
   font-weight: 600;
 }
 
 .btn.danger {
   background: var(--danger);
   border-color: var(--danger);
-  color: white;
+  color: var(--on-danger);
 }
 
 .btn:disabled {
@@ -342,10 +408,10 @@ button {
 @keyframes pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(15, 107, 76, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
   50% {
-    box-shadow: 0 0 0 3px rgba(15, 107, 76, 0.12);
+    box-shadow: 0 0 0 3px var(--pulse);
   }
 }
 
@@ -354,7 +420,7 @@ button {
   max-height: 140px;
   object-fit: contain;
   border-radius: 6px;
-  background: white;
+  background: var(--thumb-bg);
   margin-bottom: 8px;
   border: 1px solid var(--line);
 }
@@ -423,6 +489,10 @@ button {
 
 .bubble-body p:last-child {
   margin-bottom: 0;
+}
+
+.katex {
+  color: inherit;
 }
 
 .composer {
