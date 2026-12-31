@@ -8,6 +8,7 @@ import {
   type TLStoreSnapshot,
 } from 'tldraw'
 import 'tldraw/tldraw.css'
+import type { ResolvedTheme } from '../theme'
 import type { RegionScope } from '../types'
 import { exportBoardScope } from './exportBoard'
 import { RegionOverlay } from './RegionOverlay'
@@ -21,6 +22,7 @@ interface Props {
   onSelectingRegionChange: (v: boolean) => void
   region: Extract<RegionScope, { kind: 'region' }> | null
   onRegionChange: (region: Extract<RegionScope, { kind: 'region' }> | null) => void
+  colorScheme: ResolvedTheme
 }
 
 export const BoardCanvas = forwardRef<BoardCanvasApi, Props>(function BoardCanvas(
@@ -32,6 +34,7 @@ export const BoardCanvas = forwardRef<BoardCanvasApi, Props>(function BoardCanva
     onSelectingRegionChange,
     region,
     onRegionChange,
+    colorScheme,
   },
   ref,
 ) {
@@ -40,6 +43,16 @@ export const BoardCanvas = forwardRef<BoardCanvasApi, Props>(function BoardCanva
   const loadingRef = useRef(false)
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [editor, setEditor] = useState<Editor | null>(null)
+  const colorSchemeRef = useRef(colorScheme)
+
+  useEffect(() => {
+    colorSchemeRef.current = colorScheme
+  }, [colorScheme])
+
+  useEffect(() => {
+    if (!editor) return
+    editor.user.updateUserPreferences({ colorScheme })
+  }, [editor, colorScheme])
 
   useEffect(() => {
     boardIdRef.current = boardId
@@ -128,11 +141,11 @@ export const BoardCanvas = forwardRef<BoardCanvasApi, Props>(function BoardCanva
   return (
     <div className="board-pane">
       <Tldraw
+        colorScheme={colorScheme}
         onMount={(ed) => {
           editorRef.current = ed
           setEditor(ed)
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          ed.user.updateUserPreferences({ colorScheme: prefersDark ? 'dark' : 'light' })
+          ed.user.updateUserPreferences({ colorScheme: colorSchemeRef.current })
           loadingRef.current = true
           try {
             if (snapshot) {

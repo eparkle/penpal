@@ -1,3 +1,4 @@
+import type { ThemePreference } from '../theme'
 import type { AppConfig, BoardSummary, UsageInfo } from '../types'
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   onTest: () => void
   testResult: string | null
   usage: UsageInfo | null
+  themePreference: ThemePreference
+  onThemeChange: (preference: ThemePreference) => void
 }
 
 export function HeaderBar({
@@ -26,6 +29,8 @@ export function HeaderBar({
   onTest,
   testResult,
   usage,
+  themePreference,
+  onThemeChange,
 }: Props) {
   const options = [...new Set([...(config?.knownModels || []), ...models, model].filter(Boolean))]
 
@@ -33,11 +38,25 @@ export function HeaderBar({
     <header className="panel-header">
       <div className="brand-row">
         <div className="brand">Board Tutor</div>
-        {usage && (
-          <div className="cost-chip" title="Estimated from third-party price tables">
-            about ${usage.monthEstimatedCost.toFixed(2)} this month
-          </div>
-        )}
+        <div className="brand-actions">
+          <label className="theme-toggle">
+            <span>Theme</span>
+            <select
+              value={themePreference}
+              onChange={(e) => onThemeChange(e.target.value as ThemePreference)}
+              aria-label="Theme"
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          {usage && (
+            <div className="cost-chip" title="Estimated from third-party price tables">
+              about ${usage.monthEstimatedCost.toFixed(2)} this month
+            </div>
+          )}
+        </div>
       </div>
 
       {config && !config.hasApiKey && config.provider === 'gemini' && (

@@ -1,3 +1,4 @@
+import type { ThemePreference } from '../theme'
 import type { AskMode, ChatMessage, DocumentInfo, PanelTab, RegionScope, ThreadSummary } from '../types'
 import { Composer } from './Composer'
 import { HistoryTab } from './HistoryTab'
@@ -50,6 +51,8 @@ interface Props {
   onUpload: (files: FileList | File[]) => Promise<void>
   onToggleDoc: (id: string, active: boolean) => void
   onDeleteDoc: (id: string) => void
+  themePreference: ThemePreference
+  onThemeChange: (preference: ThemePreference) => void
 }
 
 export function SidePanel(props: Props) {
@@ -67,6 +70,8 @@ export function SidePanel(props: Props) {
         onTest={props.onTest}
         testResult={props.testResult}
         usage={props.usage}
+        themePreference={props.themePreference}
+        onThemeChange={props.onThemeChange}
       />
 
       <div className="tabs">
